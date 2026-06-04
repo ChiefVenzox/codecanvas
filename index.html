@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCanvas - Beautiful Code Snippets</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Prism.js CSS (Theme will be dynamically loaded) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" id="prism-theme" />
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="ph-fill ph-code"></i> CodeCanvas</h1>
+                <p>Create beautiful snippets</p>
+            </div>
+            
+            <div class="control-group">
+                <label>Theme</label>
+                <div class="select-wrapper">
+                    <select id="theme-select">
+                        <option value="tomorrow">Tomorrow Night</option>
+                        <option value="okaidia">Okaidia</option>
+                        <option value="twilight">Twilight</option>
+                        <option value="solarizedlight">Solarized Light</option>
+                    </select>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Language</label>
+                <div class="select-wrapper">
+                    <select id="language-select">
+                        <option value="javascript">JavaScript</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                    </select>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Background</label>
+                <div class="bg-options" id="bg-options">
+                    <button class="bg-btn active" data-bg="linear-gradient(135deg, #FF6B6B 0%, #556270 100%)" style="background: linear-gradient(135deg, #FF6B6B 0%, #556270 100%)"></button>
+                    <button class="bg-btn" data-bg="linear-gradient(135deg, #A8C0FF 0%, #3F2B96 100%)" style="background: linear-gradient(135deg, #A8C0FF 0%, #3F2B96 100%)"></button>
+                    <button class="bg-btn" data-bg="linear-gradient(135deg, #11998e 0%, #38ef7d 100%)" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%)"></button>
+                    <button class="bg-btn" data-bg="linear-gradient(135deg, #FC466B 0%, #3F5EFB 100%)" style="background: linear-gradient(135deg, #FC466B 0%, #3F5EFB 100%)"></button>
+                    <button class="bg-btn" data-bg="linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)" style="background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)"></button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Padding: <span id="padding-val">64px</span></label>
+                <input type="range" id="padding-slider" min="16" max="128" value="64" step="16">
+            </div>
+
+            <div class="control-group switch-group">
+                <label for="shadow-toggle">Drop Shadow</label>
+                <label class="switch">
+                    <input type="checkbox" id="shadow-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <button id="export-btn" class="primary-btn">
+                <i class="ph ph-download-simple"></i> Export Image
+            </button>
+        </aside>
+
+        <!-- Main Canvas Area -->
+        <main class="main-area">
+            <div class="canvas-wrapper">
+                <div class="export-container" id="export-container" style="padding: 64px; background: linear-gradient(135deg, #FF6B6B 0%, #556270 100%);">
+                    <div class="code-window" id="code-window">
+                        <div class="window-header">
+                            <div class="mac-buttons">
+                                <span class="close"></span>
+                                <span class="minimize"></span>
+                                <span class="maximize"></span>
+                            </div>
+                            <div class="window-title" id="window-title">script.js</div>
+                        </div>
+                        <div class="window-body">
+                            <pre><code id="code-editor" class="language-javascript" contenteditable="true" spellcheck="false">
+const greet = (name) => {
+  console.log(`Hello, ${name}!`);
+  return true;
+};
+
+// Start typing your code here...
+greet('Developer');
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <!-- Using html2canvas to fix shadow rendering bugs in some browsers -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script src="js/exporter.js"></script>
+</body>
+</html>
